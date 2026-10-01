@@ -4,11 +4,59 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
+    <link rel="stylesheet" href="shared.css">
     <link rel="stylesheet" href="Index.css">
 </head>
 <body>
     <div class="banner"></div>
+    <nav class="nav">
+        <a href="Index.html" class="active">Home</a>
+        <a href="About.html">About me</a>
+        <a href="Project.html">Projects</a>
+        <a href="Clubs.html">Clubs</a>
+        <a href="Education.html">Education</a>
+        <a href="Links.html">Links</a>
+    </nav>
 
-    <h1 class="center-text">Skyler Fuller</h1>
+    <main class="page">
+        <h1 class="page-title" style="margin-top:14px;">Skyler Fuller</h1>
+        <hr class="divider">
+        <h2 class="subtitle">Highlights:</h2>
+
+        <!--
+            This box fills itself automatically — do not add blocks
+            here by hand. It pulls a random selection of projects
+            from projects.js (see that file to add projects) and
+            shows "No projects uploaded yet." or "...and more to
+            come." on its own. See highlights.js for the logic.
+        -->
+        <div class="grid" id="highlights"></div>
+
+        <!--
+            ======================================================
+            COPY-PASTE BLOCKS — paste either one inside a
+            <div class="grid">...</div> below the Highlights box
+            if you want a second section on this page.
+            --x and --y set the size in grid units (12 cols wide).
+
+            IMAGE BLOCK — a picture with a caption in the bottom-
+            right corner:
+
+            <figure class="img-block" style="--x:4; --y:2;">
+                <img src="pics/example.jpg" alt="Description of the photo">
+                <figcaption>Caption goes here</figcaption>
+            </figure>
+
+            TEXT BLOCK — a block of text:
+
+            <div class="text-block" style="--x:4; --y:2;">
+                <p>Your text goes here.</p>
+            </div>
+            ======================================================
+        -->
+    </main>
+
+    <script src="projects.js"></script>
+    <script src="highlights.js"></script>
 </body>
 </html>
