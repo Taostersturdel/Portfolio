@@ -19,31 +19,44 @@
     </nav>
 
     <main class="page">
-        <h1 class="page-title">Project</h1>
+        <h1 class="page-title">Projects</h1>
         <hr class="divider">
 
         <!--
-            ======================================================
-            COPY-PASTE BLOCKS — paste either one inside the
-            <div class="grid"> below. --x and --y set the size in
-            grid units (the grid is 12 columns wide).
+    MEDIA ROW — image + text, text centered on the image.
+    --x / --y  = size of the whole row in grid units (12 wide)
+    --img      = width of the image inside the row (e.g. 40%, 50%)
+    data-side  = "left" or "right" (which side the image is on)
 
-            IMAGE BLOCK — a picture with a caption in the bottom-
-            right corner:
-
-            <figure class="img-block" style="--x:4; --y:2;">
-                <img src="pics/example.jpg" alt="Description of the photo">
-                <figcaption>Caption goes here</figcaption>
-            </figure>
-
-            TEXT BLOCK — a block of text:
-
-            <div class="text-block" style="--x:4; --y:2;">
-                <p>Your text goes here.</p>
-            </div>
-            ======================================================
-        -->
+    <div class="media-row" data-side="left" style="--x:1; --y:1; --img:45%;">
+        <figure class="img-block">
+            <img src="pics/example.jpg" alt="Description of the photo">
+            <figcaption>Caption goes here</figcaption>
+        </figure>
+        <div class="text-block">
+            <p>Your text goes here.</p>
+        </div>
+    </div>
+-->
         <div class="grid">
+            <div class="media-row" data-side="left" style="--x:1; --y:3; --img:45%;">
+        <figure class="img-block">
+            <img src="pics/placeholder.webp" alt="Placeholder">
+            <figcaption>Place holder for sylvan survivors</figcaption>
+        </figure>
+        <div class="text-block">
+            <p>Sylvan Survivors is my earliest work that I have access to. I made it in "Game Dev Fundamentals", a class I took my Junior year in high school</p>
+        </div>
+    </div>
+            <!--
+            <figure class="img-block" style="--x:4; --y:3;">
+                <img src="pics/placeholder.webp" alt="Placeholder">
+                <figcaption>Placeholder for Sylvan Survivors</figcaption>
+            </figure>
+            <div class="text-block" style="--x:4; --y:2;">
+                <p>Sylvan Survivors is my earliest work that I have access to. I made it in "Game Dev Fundamentals", a class I took my Junior year in high school</p>
+            </div>
+        -->
         </div>
     </main>
 </body>
