@@ -4,9 +4,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Project</title>
+    <link rel="stylesheet" href="shared.css">
     <link rel="stylesheet" href="Project.css">
 </head>
 <body>
-    
+    <div class="banner"></div>
+    <nav class="nav">
+        <a href="Index.html">Home</a>
+        <a href="About.html">About me</a>
+        <a href="Project.html" class="active">Projects</a>
+        <a href="Clubs.html">Clubs</a>
+        <a href="Education.html">Education</a>
+        <a href="Links.html">Links</a>
+    </nav>
+
+    <main class="page">
+        <h1 class="page-title">Projects</h1>
+        <hr class="divider">
+
+        <!--
+    MEDIA ROW — image + text, text centered on the image.
+    --x / --y  = size of the whole row in grid units (12 wide)
+    --img      = width of the image inside the row (e.g. 40%, 50%)
+    data-side  = "left" or "right" (which side the image is on)
+
+    <div class="media-row" data-side="left" style="--x:1; --y:1; --img:45%;">
+        <figure class="img-block">
+            <img src="pics/example.jpg" alt="Description of the photo">
+            <figcaption>Caption goes here</figcaption>
+        </figure>
+        <div class="text-block">
+            <p>Your text goes here.</p>
+        </div>
+    </div>
+-->
+        <div class="grid">
+            <div class="media-row" data-side="left" style="--x:1; --y:3; --img:45%;">
+        <figure class="img-block">
+            <img src="pics/placeholder.webp" alt="Placeholder">
+            <figcaption>Place holder for sylvan survivors</figcaption>
+        </figure>
+        <div class="text-block">
+            <p>Sylvan Survivors is my earliest work that I have access to. I made it in "Game Dev Fundamentals", a class I took my Junior year in high school</p>
+        </div>
+    </div>
+            <!--
+            <figure class="img-block" style="--x:4; --y:3;">
+                <img src="pics/placeholder.webp" alt="Placeholder">
+                <figcaption>Placeholder for Sylvan Survivors</figcaption>
+            </figure>
+            <div class="text-block" style="--x:4; --y:2;">
+                <p>Sylvan Survivors is my earliest work that I have access to. I made it in "Game Dev Fundamentals", a class I took my Junior year in high school</p>
+            </div>
+        -->
+        </div>
+    </main>
 </body>
 </html>

@@ -1,0 +1,84 @@
+/* Project.css — Projects page only. Shared styles live in shared.css */
+
+/* ==========================================================
+   MEDIA ROW — an image with a text block tied to it.
+   --y        = height of the section in grid units
+                (width is always the full page width)
+   --img      = width of the image (default 50%)
+   --inset    = offset from each end of the line (match the
+                width of a nav button)
+   data-side  = which side the IMAGE is on ("left" or "right");
+                the text goes on the opposite side.
+   ========================================================== */
+.grid > .media-row {
+    grid-column: 1 / -1;             /* always full width, ignores --x */
+}
+
+.media-row {
+    --inset: 73px;                   /* ~ width of the "Links" nav button */
+
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: var(--gap);
+
+    /* same side margins as the .divider under the page title */
+    padding-inline: var(--pad);
+    padding-bottom: 28px;            /* space under the line before the next block */
+}
+
+/* Image on the LEFT -> text on the RIGHT */
+.media-row[data-side="left"] {
+    grid-template-columns: calc(var(--img, 50%) + var(--inset)) minmax(0, 1fr);
+}
+.media-row[data-side="left"] > .img-block  { grid-column: 1; margin-left: var(--inset); }
+.media-row[data-side="left"] > .text-block { grid-column: 2; margin-right: var(--inset); }
+
+/* Image on the RIGHT -> text on the LEFT */
+.media-row[data-side="right"] {
+    grid-template-columns: minmax(0, 1fr) calc(var(--img, 50%) + var(--inset));
+}
+.media-row[data-side="right"] > .img-block  { grid-column: 2; margin-right: var(--inset); }
+.media-row[data-side="right"] > .text-block { grid-column: 1; margin-left: var(--inset); }
+
+.media-row > .img-block {
+    grid-row: 1;
+    height: 100%;
+}
+
+.media-row > .text-block {
+    grid-row: 1;
+    align-self: center;              /* centered on the image's center */
+}
+
+/* The section divider — same width as the line under the page title */
+.media-row::after {
+    content: "";
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: var(--gap);
+    border-top: 2px solid var(--line);
+}
+
+/* Phones: image on top, text below, then the line */
+@media (max-width: 720px) {
+    .grid > .media-row {
+        grid-row: span 6 !important;
+        grid-template-columns: 1fr !important;
+        grid-template-rows: minmax(0, 55%) auto auto;
+        row-gap: var(--gap);
+    }
+    .media-row > .img-block {
+        grid-column: 1 !important;
+        grid-row: 1;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    .media-row > .text-block {
+        grid-column: 1 !important;
+        grid-row: 2;
+        align-self: start;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    .media-row::after { grid-row: 3; margin-top: 0; }
+}
