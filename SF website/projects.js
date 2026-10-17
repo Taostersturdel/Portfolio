@@ -25,4 +25,5 @@
 
 const PROJECTS = [
     // { src: "pics/example.jpg", alt: "Describe the project", caption: "Link", href: "https://example.com" },
+    { src: "pics/power ballad.png", alt: "Power Ballad game", caption: "Link", href: "https://example.com" },
 ];
