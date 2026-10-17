@@ -1,48 +1,63 @@
 /* Project.css — Projects page only. Shared styles live in shared.css */
 
+/* Rows here size themselves from the picture, so the grid's
+   fixed row height is switched off on this page. */
+.grid { grid-auto-rows: auto; }
+
 /* ==========================================================
    MEDIA ROW — an image with a text block tied to it.
-   --y        = height of the section in grid units
-                (width is always the full page width)
-   --img      = width of the image (default 50%)
-   --inset    = offset from each end of the line (match the
-                width of a nav button)
-   data-side  = which side the IMAGE is on ("left" or "right");
-                the text goes on the opposite side.
+   --x       = image width in grid columns  } set ONE of these;
+   --y       = image height in grid units   } the other follows
+                                              the picture's shape
+   --order   = position on the page (0 first, then 1, 2, ...)
+   --inset   = offset from each end of the line (nav button width)
+   data-side = which side the IMAGE is on ("left" or "right");
+               the text goes opposite and fills the rest.
    ========================================================== */
 .grid > .media-row {
-    grid-column: 1 / -1;             /* always full width, ignores --x */
+    grid-column: 1 / -1;
+    grid-row: auto;
+    order: var(--order, 0);          /* lower numbers go first */
 }
 
 .media-row {
-    --inset: 73px;                   /* ~ width of the "Links" nav button */
+    --inset: 73px;
+    --ratio: 1.5;                    /* replaced by the real shape once the picture loads */
+
+    /* one grid column's width (same 12-column math as the grid) */
+    --u: calc((100% + 2 * var(--pad) - 11 * var(--gap)) / 12);
+
+    /* width if you set --x, width if you set --y; the larger wins,
+       and --u is the minimum so an unset value never breaks it */
+    --w: max(
+        calc(var(--x, 0) * var(--u) + (var(--x, 0) - 1) * var(--gap)),
+        calc((var(--y, 0) * var(--u) + (var(--y, 0) - 1) * var(--gap)) * var(--ratio)),
+        var(--u)
+    );
 
     display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
-    column-gap: var(--gap);
-
-    /* same side margins as the .divider under the page title */
-    padding-inline: var(--pad);
-    padding-bottom: 28px;            /* space under the line before the next block */
+    grid-template-rows: auto auto;
+    padding-inline: var(--pad);      /* same side margins as the title divider */
 }
 
 /* Image on the LEFT -> text on the RIGHT */
 .media-row[data-side="left"] {
-    grid-template-columns: calc(var(--img, 50%) + var(--inset)) minmax(0, 1fr);
+    grid-template-columns: var(--inset) var(--w) minmax(0, 1fr) var(--inset);
 }
-.media-row[data-side="left"] > .img-block  { grid-column: 1; margin-left: var(--inset); }
-.media-row[data-side="left"] > .text-block { grid-column: 2; margin-right: var(--inset); }
+.media-row[data-side="left"] > .img-block  { grid-column: 2; }
+.media-row[data-side="left"] > .text-block { grid-column: 3; margin-left: var(--gap); }
 
 /* Image on the RIGHT -> text on the LEFT */
 .media-row[data-side="right"] {
-    grid-template-columns: minmax(0, 1fr) calc(var(--img, 50%) + var(--inset));
+    grid-template-columns: var(--inset) minmax(0, 1fr) var(--w) var(--inset);
 }
-.media-row[data-side="right"] > .img-block  { grid-column: 2; margin-right: var(--inset); }
-.media-row[data-side="right"] > .text-block { grid-column: 1; margin-left: var(--inset); }
+.media-row[data-side="right"] > .img-block  { grid-column: 3; }
+.media-row[data-side="right"] > .text-block { grid-column: 2; margin-right: var(--gap); }
 
 .media-row > .img-block {
     grid-row: 1;
-    height: 100%;
+    height: auto;
+    aspect-ratio: var(--ratio);      /* keeps the picture's own proportions */
 }
 
 .media-row > .text-block {
@@ -50,35 +65,22 @@
     align-self: center;              /* centered on the image's center */
 }
 
-/* The section divider — same width as the line under the page title */
+/* The section divider, same width as the line under the page title */
 .media-row::after {
     content: "";
     grid-column: 1 / -1;
     grid-row: 2;
-    margin-top: var(--gap);
+    margin: 24px 0 24px;             /* space above and below the line */
     border-top: 2px solid var(--line);
 }
 
 /* Phones: image on top, text below, then the line */
 @media (max-width: 720px) {
-    .grid > .media-row {
-        grid-row: span 6 !important;
-        grid-template-columns: 1fr !important;
-        grid-template-rows: minmax(0, 55%) auto auto;
+    .media-row[data-side] {
+        grid-template-columns: 1fr;
         row-gap: var(--gap);
     }
-    .media-row > .img-block {
-        grid-column: 1 !important;
-        grid-row: 1;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-    }
-    .media-row > .text-block {
-        grid-column: 1 !important;
-        grid-row: 2;
-        align-self: start;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-    }
-    .media-row::after { grid-row: 3; margin-top: 0; }
+    .media-row[data-side] > .img-block  { grid-column: 1; grid-row: 1; }
+    .media-row[data-side] > .text-block { grid-column: 1; grid-row: 2; margin: 0; }
+    .media-row[data-side]::after        { grid-row: 3; margin: 8px 0 16px; }
 }
