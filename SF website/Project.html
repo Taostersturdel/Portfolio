@@ -32,9 +32,10 @@
             times as you like.
               --x       image width in grid columns (12 across)
               --y       image height in grid units
-                        (set ONE of --x / --y; the other follows
-                        the picture's shape. x = y is a square
-                        for a square picture)
+                        x only  -> height follows the picture's shape
+                        y only  -> width follows the picture's shape
+                        x AND y -> picture is cropped to that shape
+                                   (x = y is a square)
               --order   position on the page: 0 first, then 1, 2...
               data-side "left" or "right" = side the IMAGE is on;
                         the text goes on the opposite side
@@ -66,7 +67,7 @@
             ======================================================
         -->
         <div class="grid">
-            <div class="media-row" data-side="left" style="--x:4; --order:0;">
+            <div class="media-row" data-side="left" style="--x:4; --y:3; --order:0;">
                 <figure class="img-block">
                     <img src="pics/placeholder.webp" alt="Placeholder">
                     <figcaption>Placeholder for Silvan Survivors</figcaption>
@@ -76,17 +77,31 @@
                 </div>
             </div>
 
-            <div class="media-row" data-side="right" style="--x:4; --order:1;">
+            <div class="media-row" data-side="right" style="--x:5; --y:3; --order:1;">
                 <figure class="img-block">
-                    <img src="pics/placeholder.webp" alt="Placeholder">
-                    <figcaption>Placeholder for Power Ballad</figcaption>
+                    <img src="pics/Power Ballad.png" alt="Picture of Power Ballad">
+                    <figcaption>Power Ballad gameplay</figcaption>
+                </figure>
+                <div class="text-block">
+                    <p>Power Ballad is a game that me and my team made at at CAPS (2025-2026).<br>
+                        It's a rhythm game where your band is fighting other enemy bands to progress through the map,<br>
+                        Currently still just a minimum viable product, but we may potentially continue it's development later.<br>
+                        The music and art are all original and made by our team.<br>
+                    </p>
+                </div>
+            </div>
+
+            <div class="media-row" data-side="left" style="--x:5; --y:3; --order:2;">
+                <figure class="img-block">
+                    <img src="pics/Scrum.png" alt="Scrum Board">
+                    <figcaption>Scrum-board app</figcaption>
                 </figure>
                 <div class="text-block">
                     <p>[Lorem ipsum dolor sit amet, consectetur...]</p>
                 </div>
             </div>
 
-            <div class="media-row" data-side="left" style="--x:4; --order:2;">
+            <div class="media-row" data-side="right" style="--x:4; --y:3; --order:3;">
                 <figure class="img-block">
                     <img src="pics/placeholder.webp" alt="Placeholder">
                     <figcaption>Placeholder for Grappling game</figcaption>
