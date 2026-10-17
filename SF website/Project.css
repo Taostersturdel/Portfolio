@@ -6,9 +6,14 @@
 
 /* ==========================================================
    MEDIA ROW — an image with a text block tied to it.
-   --x       = image width in grid columns  } set ONE of these;
-   --y       = image height in grid units   } the other follows
-                                              the picture's shape
+
+   SIZING (--x = width in grid columns, --y = height in grid units)
+     --x only   -> width = x, height follows the picture's own shape
+     --y only   -> height = y, width follows the picture's own shape
+     --x AND --y -> the picture is cropped to an x-by-y box
+                    (x = y is a square). Raise or lower both
+                    numbers together to scale that shape up or down.
+
    --order   = position on the page (0 first, then 1, 2, ...)
    --inset   = offset from each end of the line (nav button width)
    data-side = which side the IMAGE is on ("left" or "right");
@@ -22,18 +27,20 @@
 
 .media-row {
     --inset: 73px;
-    --ratio: 1.5;                    /* replaced by the real shape once the picture loads */
+    --ratio: 1.5;                    /* replaced by the picture's real shape once it loads */
 
     /* one grid column's width (same 12-column math as the grid) */
     --u: calc((100% + 2 * var(--pad) - 11 * var(--gap)) / 12);
 
-    /* width if you set --x, width if you set --y; the larger wins,
-       and --u is the minimum so an unset value never breaks it */
-    --w: max(
-        calc(var(--x, 0) * var(--u) + (var(--x, 0) - 1) * var(--gap)),
-        calc((var(--y, 0) * var(--u) + (var(--y, 0) - 1) * var(--gap)) * var(--ratio)),
-        var(--u)
-    );
+    /* Each of these is only valid if the number it uses is set.
+       If it isn't, the fallback in the var() further down is used. */
+    --wx: calc(var(--x) * var(--u) + (var(--x) - 1) * var(--gap));      /* width from --x  */
+    --hy: calc(var(--y) * var(--cell) + (var(--y) - 1) * var(--gap));   /* height from --y */
+    --wy: calc(var(--hy) * var(--ratio));                               /* width from --y, keeping the picture's shape */
+    --mob-ratio: calc(var(--x) / var(--y));                             /* shape when both are set */
+
+    /* width: --x wins, else follows --y, else one column */
+    --w: var(--wx, var(--wy, var(--u)));
 
     display: grid;
     grid-template-rows: auto auto;
@@ -56,8 +63,9 @@
 
 .media-row > .img-block {
     grid-row: 1;
-    height: auto;
-    aspect-ratio: var(--ratio);      /* keeps the picture's own proportions */
+    width: 100%;
+    height: var(--hy, auto);         /* --y set: fixed height (crops if --x is set too) */
+    aspect-ratio: var(--ratio);      /* otherwise height follows the picture's shape */
 }
 
 .media-row > .text-block {
@@ -74,13 +82,18 @@
     border-top: 2px solid var(--line);
 }
 
-/* Phones: image on top, text below, then the line */
+/* Phones: image on top (full width), text below, then the line */
 @media (max-width: 720px) {
     .media-row[data-side] {
         grid-template-columns: 1fr;
         row-gap: var(--gap);
     }
-    .media-row[data-side] > .img-block  { grid-column: 1; grid-row: 1; }
+    .media-row[data-side] > .img-block {
+        grid-column: 1;
+        grid-row: 1;
+        height: auto;
+        aspect-ratio: var(--mob-ratio, var(--ratio));   /* x:y if both set, else the picture's shape */
+    }
     .media-row[data-side] > .text-block { grid-column: 1; grid-row: 2; margin: 0; }
     .media-row[data-side]::after        { grid-row: 3; margin: 8px 0 16px; }
 }
