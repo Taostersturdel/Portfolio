@@ -1,1 +1,6 @@
-/* Clubs page only. Shared styles live in shared.css */
+/* Clubs.css — Clubs page only. Shared styles live in shared.css */
+
+/* Media rows (picture + text + divider) are defined in shared.css.
+   Rows here size themselves from the picture, so the grid's
+   fixed row height is switched off on this page. */
+.grid { grid-auto-rows: auto; }

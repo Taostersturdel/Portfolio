@@ -199,3 +199,109 @@ body {
         aspect-ratio: var(--x, 4) / var(--y, 2);
     }
 }
+
+/* ==========================================================
+   BLOCK TITLE
+   Optional heading at the top of a text block:
+   <h3 class="block-title">Title</h3>
+   ========================================================== */
+.text-block .block-title {
+    margin: 0 0 0.35em;
+    font-size: 1.35rem;
+    line-height: 1.25;
+}
+
+/* ==========================================================
+   MEDIA ROW — an image with a text block tied to it.
+   Used on the Projects and Clubs pages.
+
+   SIZING (--x = width in grid columns, --y = height in grid units)
+     --x only   -> width = x, height follows the picture's own shape
+     --y only   -> height = y, width follows the picture's own shape
+     --x AND --y -> the picture is cropped to an x-by-y box
+                    (x = y is a square). Raise or lower both
+                    numbers together to scale that shape up or down.
+
+   --order   = position on the page (0 first, then 1, 2, ...)
+   --inset   = offset from each end of the line (nav button width)
+   data-side = which side the IMAGE is on ("left" or "right");
+               the text goes opposite and fills the rest.
+   ========================================================== */
+.grid > .media-row {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    order: var(--order, 0);          /* lower numbers go first */
+}
+
+.media-row {
+    --inset: 73px;
+    --ratio: 1.5;                    /* replaced by the picture's real shape once it loads */
+
+    /* one grid column's width (same 12-column math as the grid) */
+    --u: calc((100% + 2 * var(--pad) - 11 * var(--gap)) / 12);
+
+    /* Each of these is only valid if the number it uses is set.
+       If it isn't, the fallback in the var() further down is used. */
+    --wx: calc(var(--x) * var(--u) + (var(--x) - 1) * var(--gap));      /* width from --x  */
+    --hy: calc(var(--y) * var(--cell) + (var(--y) - 1) * var(--gap));   /* height from --y */
+    --wy: calc(var(--hy) * var(--ratio));                               /* width from --y, keeping the picture's shape */
+    --mob-ratio: calc(var(--x) / var(--y));                             /* shape when both are set */
+
+    /* width: --x wins, else follows --y, else one column */
+    --w: var(--wx, var(--wy, var(--u)));
+
+    display: grid;
+    grid-template-rows: auto auto;
+    padding-inline: var(--pad);      /* same side margins as the title divider */
+}
+
+/* Image on the LEFT -> text on the RIGHT */
+.media-row[data-side="left"] {
+    grid-template-columns: var(--inset) var(--w) minmax(0, 1fr) var(--inset);
+}
+.media-row[data-side="left"] > .img-block  { grid-column: 2; }
+.media-row[data-side="left"] > .text-block { grid-column: 3; margin-left: var(--gap); }
+
+/* Image on the RIGHT -> text on the LEFT */
+.media-row[data-side="right"] {
+    grid-template-columns: var(--inset) minmax(0, 1fr) var(--w) var(--inset);
+}
+.media-row[data-side="right"] > .img-block  { grid-column: 3; }
+.media-row[data-side="right"] > .text-block { grid-column: 2; margin-right: var(--gap); }
+
+.media-row > .img-block {
+    grid-row: 1;
+    width: 100%;
+    height: var(--hy, auto);         /* --y set: fixed height (crops if --x is set too) */
+    aspect-ratio: var(--ratio);      /* otherwise height follows the picture's shape */
+}
+
+.media-row > .text-block {
+    grid-row: 1;
+    align-self: center;              /* title + text centered on the image's center */
+}
+
+/* The section divider, same width as the line under the page title */
+.media-row::after {
+    content: "";
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 24px 0 24px;             /* space above and below the line */
+    border-top: 2px solid var(--line);
+}
+
+/* Phones: image on top (full width), text below, then the line */
+@media (max-width: 720px) {
+    .media-row[data-side] {
+        grid-template-columns: 1fr;
+        row-gap: var(--gap);
+    }
+    .media-row[data-side] > .img-block {
+        grid-column: 1;
+        grid-row: 1;
+        height: auto;
+        aspect-ratio: var(--mob-ratio, var(--ratio));   /* x:y if both set, else the picture's shape */
+    }
+    .media-row[data-side] > .text-block { grid-column: 1; grid-row: 2; margin: 0; }
+    .media-row[data-side]::after        { grid-row: 3; margin: 8px 0 16px; }
+}

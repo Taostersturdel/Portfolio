@@ -1,20 +1,86 @@
 /* Index.css — Home page only. Shared styles live in shared.css */
 
-/* The Highlights box is a 3-column-wide grid on its own,
-   centered on the page, so pulled-in projects stack neatly.
-   Units are square, so --x:1; --y:1 is a square tile. */
+/* ==========================================================
+   THE HIGHLIGHTS BOX
+   A fixed-size box measured in the same grid units as every
+   other page (12 columns across the page, square units), so it
+   scales with the screen. highlights.js fills it and works out
+   how many projects fit.
+
+     --bx / --by   size of the box in grid units (width x height)
+     --tx / --ty   default size of one picture in the box,
+                   in the same units. A picture can override this
+                   with its own x / y in projects.js.
+
+   Change these four numbers to resize the box or its pictures.
+   (Keep --bx a multiple of --tx and --by a multiple of --ty
+   if you want the pictures to fill it with no gaps.)
+   ========================================================== */
 #highlights {
-    --cols: 3;
-    --grid-w: min(420px, 100cqw);
-    grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: var(--cell);
-    max-width: 420px;
-    margin: 0 auto;
+    --bx: 6;
+    --by: 6;
+    --tx: 3;
+    --ty: 2;
+
+    /* one grid column's width (same 12-column math as the grid) */
+    --u: calc((100cqw - 11 * var(--gap)) / 12);
+    --bw: calc(var(--bx) * var(--u) + (var(--bx) - 1) * var(--gap));
+    --bh: calc(var(--by) * var(--u) + (var(--by) - 1) * var(--gap));
+
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    position: relative;
+    overflow: hidden;
+    gap: var(--gap);
+    width: calc(var(--bw) + 1px);    /* +1px so sub-pixel rounding never wraps a row early */
+    height: var(--bh);
+    margin: 10px auto 12px;
+
+    /* The outline sits just outside the box, so it never changes how
+       much room the pictures have. Change 8px to move it in or out. */
+    border-radius: var(--radius);
+    outline: 2px solid var(--line);
+    outline-offset: 8px;
 }
 
-#highlights > * {
-    grid-column: span var(--x, 3);
-    grid-row: span var(--y, 1);
+/* Pictures: same sizing rules as the media rows on the Projects page
+   x only -> height follows the picture's shape
+   y only -> width follows the picture's shape
+   both   -> cropped to that shape */
+#highlights > .tile-default { --x: var(--tx); --y: var(--ty); }
+
+#highlights > .img-block {
+    --ratio: 1.5;   /* replaced by the picture's real shape once it loads */
+    --wx: calc(var(--x) * var(--u) + (var(--x) - 1) * var(--gap));
+    --hy: calc(var(--y) * var(--u) + (var(--y) - 1) * var(--gap));
+    --wy: calc(var(--hy) * var(--ratio));
+
+    flex: 0 0 auto;
+    align-self: flex-start;
+    width: var(--wx, var(--wy, var(--u)));
+    height: var(--hy, auto);
+    aspect-ratio: var(--ratio);
 }
 
-#highlights > .img-block { height: 100%; aspect-ratio: auto; }
+/* Messages */
+#highlights > .highlights-empty {
+    flex: 0 0 auto;
+    width: 100%;
+    height: 100%;
+}
+
+#highlights > .highlights-more {
+    position: absolute;   /* highlights.js sets its position and size */
+    margin: 0;
+}
+
+/* Phones: the box fills the page width, with 2 x 2 pictures */
+@media (max-width: 720px) {
+    #highlights {
+        --bx: 12;
+        --by: 12;
+        --tx: 6;
+        --ty: 4;
+    }
+}
