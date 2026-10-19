@@ -16,6 +16,14 @@
    alt      - short description, for screen readers (required)
    caption  - text shown in the bottom-right corner (optional)
    href     - makes the tile a clickable link (optional)
+   x, y     - size of the picture in the Highlights box, in grid
+              units, the same as --x / --y on the Projects page
+              (optional):
+                x only    -> height follows the picture's shape
+                y only    -> width follows the picture's shape
+                x and y   -> picture is cropped to that shape
+                neither   -> the box's default size (Index.css)
+              e.g.  { src: "...", alt: "...", x: 6, y: 2 },
 
    This list does NOT put anything on the page by itself.
    It only feeds the Home page's Highlights box (see the
@@ -24,6 +32,15 @@
    ========================================================== */
 
 const PROJECTS = [
-    // { src: "pics/example.jpg", alt: "Describe the project", caption: "Link", href: "https://example.com" },
-    { src: "pics/power ballad.png", alt: "Power Ballad game", caption: "Link", href: "https://example.com" },
+    { src: "pics/placeholder.webp", alt: "Placeholder",
+      caption: "Placeholder for Silvan Survivors" },
+
+    { src: "pics/Power Ballad.png", alt: "Picture of Power Ballad",
+      caption: "Power Ballad game" },
+
+    { src: "pics/Scrum.png", alt: "Scrum Board",
+      caption: "Scrum-board app", href: "https://scrum-board-website.vercel.app" },
+
+    { src: "pics/spider grapple.png", alt: "Spider Grapple gameplay",
+      caption: "Spider Grapple" },
 ];

@@ -19,24 +19,50 @@
     </nav>
 
     <main class="page">
-        <h1 class="page-title">Clubs and Extracurriculars</h1>
+        <h1 class="page-title">Clubs</h1>
         <hr class="divider">
 
         <!--
             ======================================================
-            COPY-PASTE BLOCKS — paste either one inside the
-            <div class="grid"> below. --x and --y set the size in
-            grid units (the grid is 12 columns wide).
+            COPY-PASTE BLOCKS — paste inside the <div class="grid">
+            below.
 
-            IMAGE BLOCK — a picture with a caption in the bottom-
-            right corner:
+            CLUB BLOCK — image + text, text centered on the
+            image, a divider line underneath. Paste it as many
+            times as you like.
+              --x       image width in grid columns (12 across)
+              --y       image height in grid units
+                        x only  -> height follows the picture's shape
+                        y only  -> width follows the picture's shape
+                        x AND y -> picture is cropped to that shape
+                                   (x = y is a square)
+              --order   position on the page: 0 first, then 1, 2...
+              data-side "left" or "right" = side the IMAGE is on;
+                        the text goes on the opposite side
+              title     the <h3 class="block-title"> line sits above
+                        the text. Delete that line for no title.
+
+            <div class="media-row" data-side="left" style="--x:4; --order:0;">
+                <figure class="img-block">
+                    <img src="pics/example.jpg" alt="Description of the photo">
+                    <figcaption>Caption goes here</figcaption>
+                </figure>
+                <div class="text-block">
+                    <h3 class="block-title">Title goes here</h3>
+                    <p>Your text goes here.</p>
+                </div>
+            </div>
+
+            ------------------------------------------------------
+            PLAIN IMAGE BLOCK — a picture with a caption in the
+            bottom-right corner:
 
             <figure class="img-block" style="--x:4; --y:2;">
                 <img src="pics/example.jpg" alt="Description of the photo">
                 <figcaption>Caption goes here</figcaption>
             </figure>
 
-            TEXT BLOCK — a block of text:
+            PLAIN TEXT BLOCK — a block of text:
 
             <div class="text-block" style="--x:4; --y:2;">
                 <p>Your text goes here.</p>
@@ -46,5 +72,7 @@
         <div class="grid">
         </div>
     </main>
+
+    <script src="projects-layout.js"></script>
 </body>
 </html>

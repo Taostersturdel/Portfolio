@@ -1,1 +1,17 @@
 /* Education page only. Shared styles live in shared.css */
+
+/* Rows grow to fit their content (a row is never shorter than one
+   grid unit), so long text is never cut off or overlapped. */
+.grid { grid-auto-rows: minmax(var(--cell), auto); }
+
+/* Text blocks span the full grid width, with the same side margins
+   as the line under the page title. The text runs all the way across
+   and only wraps when it reaches the end of the line or at a line
+   break you put in (a <br> or a new <p>). Height follows the text,
+   so --y isn't needed on text blocks here. */
+.grid > .text-block {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    padding-inline: var(--pad);
+    overflow-wrap: break-word;
+}
