@@ -43,4 +43,7 @@ const PROJECTS = [
 
     { src: "pics/spider grapple.png", alt: "Spider Grapple gameplay",
       caption: "Spider Grapple" },
+
+    { src: "pics/game.png", alt: "Screenshot of my game",
+         caption: "Link", href: "https://github.com/you/game" },
 ];
